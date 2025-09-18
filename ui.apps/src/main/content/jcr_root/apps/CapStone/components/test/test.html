@@ -1,0 +1,169 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        #searchContainer {
+            margin-bottom: 20px;
+        }
+        #searchBox {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        #result {
+            white-space: pre-wrap;
+            background-color: #f0f0f0;
+            padding: 10px;
+            margin-bottom: 20px;
+            display: none; /* Hide raw JSON by default */
+        }
+        #colorWall {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .colorCard {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .colorCard:hover {
+            transform: translateY(-5px);
+        }
+        .colorSwatch {
+            height: 100px;
+            width: 100%;
+        }
+        .colorInfo {
+            padding: 10px;
+            background: white;
+        }
+        .colorName {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .colorDetails {
+            font-size: 12px;
+            color: #666;
+        }
+        .toggleView {
+            margin-bottom: 10px;
+        }
+        .toggleView button {
+            padding: 5px 10px;
+            margin-right: 5px;
+            background: #eee;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .toggleView button.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div id="searchContainer">
+        <input type="text" id="searchBox" placeholder="Search colors..." oninput="search()">
+    </div>
+    
+    <pre id="result" style="white-space: pre-wrap; background-color: #f0f0f0; padding: 10px;"></pre>
+    
+    <div id="colorWall"></div>
+    
+    <script>
+        function search() {
+            var query = document.getElementById("searchBox").value;
+            
+            if (query.length < 1) {
+                document.getElementById("colorWall").innerHTML = '';
+                document.getElementById("result").textContent = '';
+                return;
+            }
+
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "/bin/algolia/search?query=" + encodeURIComponent(query), true);
+
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    console.log("Response from Algolia:", xhr.responseText);
+                    document.getElementById("result").textContent = xhr.responseText;
+                    try {
+                        var response = JSON.parse(xhr.responseText);
+                        if (response.results && response.results[0].hits) {
+                            displayColorWall(response.results[0].hits);
+                        }
+                    } catch (e) {
+                        console.error("Error parsing JSON:", e);
+                    }
+                } else {
+                    console.error("Error fetching data");
+                }
+            };
+
+            xhr.send();
+        }
+
+        function displayColorWall(colors) {
+            var wallContainer = document.getElementById("colorWall");
+            wallContainer.innerHTML = '';
+            
+            colors.forEach(function(color) {
+                var card = document.createElement("div");
+                card.className = "colorCard";
+                
+                var swatch = document.createElement("div");
+                swatch.className = "colorSwatch";
+                swatch.style.backgroundColor = color.colorHex || '#' + rgbToHex(color.colorRBG);
+                
+                var info = document.createElement("div");
+                info.className = "colorInfo";
+                
+                var name = document.createElement("div");
+                name.className = "colorName";
+                name.textContent = color.colorName;
+                
+                var details = document.createElement("div");
+                details.className = "colorDetails";
+                details.innerHTML = `
+                    <div>${color.colorNumber}</div>
+                    <div>${color.colorFamily}</div>
+                    <div>${color.colorShade}</div>
+                    <div>${color.colorHex}</div>
+                `;
+
+                info.appendChild(name);
+                info.appendChild(details);
+                card.appendChild(swatch);
+                card.appendChild(info);
+                wallContainer.appendChild(card);
+            });
+        }
+
+        function rgbToHex(rgbString) {
+            if (!rgbString) return 'ffffff';
+            
+            var parts = rgbString.split(',').map(part => parseInt(part.trim()));
+            if (parts.length !== 3) return 'ffffff';
+            
+            return ((1 << 24) + (parts[0] << 16) + (parts[1] << 8) + parts[2]).toString(16).slice(1);
+        }
+        
+    </script>
+</body>
+</html> -->

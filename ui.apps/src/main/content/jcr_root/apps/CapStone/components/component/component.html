@@ -1,0 +1,11 @@
+<div data-sly-use.obj="com.adobe.aem.CapStone.core.models.OSGIconfigurationMethodsImpl"></div>
+<div>Student Name:${obj.studentName}</div>
+<div>Roll Number:${obj.rollNUmber}</div>
+<div>Regular:${obj.regular}</div>
+<div>Subjects:${obj.getSubjects}</div>
+<!-- 
+<div>countires:${obj.countries}</div> -->
+
+<ul data-sly-list="${obj.countries}">
+    <li>${item}</li>
+</ul>

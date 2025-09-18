@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    jcr:description="This drop down is an auto populate field the data coming from an external API"
+    jcr:primaryType="cq:Component"
+    jcr:title="Api Dropdown Component"
+    componentGroup="Capstone-Project - Content"/>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/apps/CapStone/clientlibs"/>
+    <filter root="/apps/CapStone/components"/>
+    <filter root="/apps/CapStone/i18n"/>
+</workspaceFilter>

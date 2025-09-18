@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Smartling Properties"
+    sling:resourceType="cq/gui/components/authoring/dialog"
+    xtype="dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <project
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/foundation/form/select"
+                emptyText="Select a project..."
+                fieldLabel="Smartling Project"
+                name="./smartlingProject"
+                type="select"
+                xtype="selection">
+                <datasource
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="CapStone/components/datasource/smartlingprojects"/>
+            </project>
+            <job-container
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    <job
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/foundation/form/select"
+                        disabled="{Boolean}true"
+                        emptyText="Select a project first"
+                        fieldLabel="Smartling Job"
+                        name="./smartlingJob"
+                        type="select"
+                        xtype="selection"/>
+                </items>
+            </job-container>
+        </items>
+    </content>
+    <listeners
+        jcr:primaryType="nt:unstructured"
+        loadcontent="function(field,rec,path){                    var dialog = field.findParentByType('dialog');                    var projectField = dialog.findField('./smartlingProject');                    var jobField = dialog.findField('./smartlingJob');                                        // Initialize in disabled state                    jobField.setDisabled(true);                                        // Handle project selection changes                    projectField.on('select', function() {                        var projectId = this.getValue();                        var jobContainer = dialog.find('job-container');                                                if (projectId) {                            // Remove existing datasource if any                            jobContainer.removeAll();                                                        // Create new jobs dropdown with datasource                            var newJobField = new CQ.Ext.form.ComboBox({                                fieldLabel: 'Smartling Job',                                name: './smartlingJob',                                emptyText: 'Loading jobs...',                                store: new CQ.Ext.data.JsonStore({                                    url: '/apps/Capstone/components/datasource/smartlingjobs.html',                                    baseParams: {projectId: projectId},                                    root: 'results',                                    fields: ['value', 'text'],                                    autoLoad: true                                }),                                valueField: 'value',                                displayField: 'text',                                typeAhead: true,                                mode: 'local',                                triggerAction: 'all',                                selectOnFocus: true,                                width: 250                            });                                                        jobContainer.add(newJobField);                            jobContainer.doLayout();                            jobField = newJobField;                        } else {                            jobField.reset();                            jobField.setDisabled(true);                            jobField.setEmptyText('Select a project first');                        }                    });                }"/>
+</jcr:root>

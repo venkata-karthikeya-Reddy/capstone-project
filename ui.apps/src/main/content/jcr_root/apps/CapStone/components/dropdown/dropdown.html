@@ -1,0 +1,114 @@
+<sly data-sly-use.model="com.adobe.aem.CapStone.core.models.ImageFetcherModel" />
+
+<div id="imageContainer" style="display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; padding: 20px;">
+    <sly data-sly-list.imageUrl="${model.imageUrls}">
+        <div class="image-wrapper" style="flex: 1; max-width: 30%; text-align: center; display: none;">
+            <img src="${imageUrl @ context='uri'}" alt="Java Image" 
+                 style="width: 100%; height: 250px; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);">
+        </div>
+    </sly>
+</div>
+
+<!-- Pagination Controls -->
+<div id="pagination" style="display: flex; justify-content: center; align-items: center; margin-top: 20px; font-size: 18px;">
+    <span id="prev" onclick="prevPage()" style="cursor: pointer; margin-right: 15px;" disabled>&#10094; Prev</span>
+    <div id="pageNumbers" style="display: flex; gap: 10px;"></div>
+    <span id="next" onclick="nextPage()" style="cursor: pointer; margin-left: 15px;">Next &#10095;</span>
+
+</div>
+
+<style>
+    .page-number {
+        cursor: pointer;
+        font-size: 18px;
+        padding: 5px 10px;
+        text-decoration: none;
+        color: black;
+    }
+    .page-number.active {
+        text-decoration: underline;
+        font-weight: bold;
+    }
+    #prev, #next {
+        font-weight: bold;
+    }
+    #prev[disabled], #next[disabled] {
+        color: black;
+        cursor: not-allowed;
+    }
+
+</style>
+
+<script>
+    let images = document.querySelectorAll(".image-wrapper");
+    let imagesPerPage = 3;
+    let totalPages = Math.ceil(images.length / imagesPerPage);
+    let pageNumbersContainer = document.getElementById("pageNumbers");
+    let urlParams = new URLSearchParams(window.location.search);
+    let currentPage = parseInt(urlParams.get("page")) || 0;
+
+    function updateURL(page) {
+        let newURL = window.location.pathname + "?page=" + page;
+        console.log("Got the Current URL");
+        history.pushState({ page: page }, "", newURL); // Updates URL without reloading
+        console.log("Updated the the Current URL",'', newURL);
+    }
+
+    function showPage(page) {
+        images.forEach((img, i) => {
+            img.style.display = i >= page * imagesPerPage && i < (page + 1) * imagesPerPage ? "block" : "none";
+        });
+
+        document.querySelectorAll('.page-number').forEach((pageBtn, i) => {
+            pageBtn.classList.toggle('active', i === page);
+        });
+
+        document.getElementById("prev").style.display = page === 0 ? "none" : "inline";
+        document.getElementById("next").style.display = page === totalPages - 1 ? "none" : "inline";
+
+        updateURL(page);
+    }
+
+    function prevPage() {
+        if (currentPage > 0) {
+            currentPage--;
+            showPage(currentPage);
+        }
+    }
+
+    function nextPage() {
+        if (currentPage < totalPages - 1) {
+            currentPage++;
+            showPage(currentPage);
+        }
+    }
+
+    function goToPage(event, page) {
+        event.preventDefault();
+        currentPage = page;
+        showPage(currentPage);
+    }
+
+    function setupPagination() {
+        for (let i = 0; i < totalPages; i++) {
+            let pageLink = document.createElement("span");
+            pageLink.textContent = i + 1;
+            pageLink.className = "page-number";
+            pageLink.onclick = (event) => goToPage(event, i);
+            pageNumbersContainer.appendChild(pageLink);
+        }
+    }
+
+    // Handle browser back and forward navigation
+    window.addEventListener("popstate", (event) => {
+        let urlParams = new URLSearchParams(window.location.search);
+        let page = parseInt(urlParams.get("page")) || 0;
+        currentPage = page;
+        showPage(currentPage);
+    });
+
+    setupPagination();
+    showPage(currentPage);
+
+</script>
+

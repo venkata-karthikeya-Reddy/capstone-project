@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Properties"
+    sling:resourceType="cq/gui/components/authoring/dialog"
+    extraClientlibs="[capstone.deluex.dialog]">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns">
+        <items jcr:primaryType="nt:unstructured">
+            <column
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    <text
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                        fieldLabel="Text"
+                        name="[./text]"/>
+                    <chevronStyle
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                        defaultValue="double-black"
+                        fieldLabel="Chevron Slider Style"
+                        name="./chevronStyle"
+                        text="Black Double Chevron"
+                        value="double-black">
+                        <items jcr:primaryType="nt:unstructured">
+                            <redSingleChevron
+                                jcr:primaryType="nt:unstructured"
+                                text="Red Single Chevron"
+                                value="single-red"/>
+                            <blackSingleChevron
+                                jcr:primaryType="nt:unstructured"
+                                text="Black Single Chevron"
+                                value="single-black"/>
+                            <redDoubleChevron
+                                jcr:primaryType="nt:unstructured"
+                                text="Red Double Chevron"
+                                value="double-red"/>
+                            <blackDoubleChevron
+                                jcr:primaryType="nt:unstructured"
+                                selected="true"
+                                text="Black Double Chevron"
+                                value="double-black"/>
+                        </items>
+                    </chevronStyle>
+                </items>
+            </column>
+        </items>
+    </content>
+</jcr:root>
