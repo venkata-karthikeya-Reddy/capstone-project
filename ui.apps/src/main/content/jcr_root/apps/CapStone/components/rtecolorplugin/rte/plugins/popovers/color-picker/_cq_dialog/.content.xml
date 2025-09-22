@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Color Picker"
+    sling:resourceType="cq/gui/components/authoring/dialog">
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/foundation/container">
+        <items jcr:primaryType="nt:unstructured">
+            <column
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/container">
+                <items jcr:primaryType="nt:unstructured">
+                    <color
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/coral/foundation/form/colorfield"
+                        fieldLabel="Select a Color"
+                        name="./color">
+                        <items jcr:primaryType="nt:unstructured">
+                            <richpurple
+                                jcr:primaryType="nt:unstructured"
+                                value="#503291"/>
+                            <vibrantmagento
+                                jcr:primaryType="nt:unstructured"
+                                value="#EB3C96"/>
+                            <richblue
+                                jcr:primaryType="nt:unstructured"
+                                value="#0F69AF"/>
+                            <vibrantcyan
+                                jcr:primaryType="nt:unstructured"
+                                value="#2DBECD"/>
+                            <vibrantgreen
+                                jcr:primaryType="nt:unstructured"
+                                value="#A5CD50"/>
+                            <richred
+                                jcr:primaryType="nt:unstructured"
+                                value="#E61E50"/>
+                            <vibrantyellow
+                                jcr:primaryType="nt:unstructured"
+                                value="#FFC832"/>
+                            <richgreen
+                                jcr:primaryType="nt:unstructured"
+                                value="#149B5F"/>
+                            <backgroundgrey
+                                jcr:primaryType="nt:unstructured"
+                                value="#FBFBFD"/>
+                            <black
+                                jcr:primaryType="nt:unstructured"
+                                value="#1B1B25"/>
+                            <grey
+                                jcr:primaryType="nt:unstructured"
+                                value="#F3F3F7"/>
+                            <white
+                                jcr:primaryType="nt:unstructured"
+                                value="#FFFFFF"/>
+                        </items>
+                    </color>
+                    <add
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/foundation/button"
+                        class="coral-Button--primary"
+                        id="CP_ADD_COLOR"
+                        text="Add Color"/>
+                    <remove
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="granite/ui/components/foundation/button"
+                        class="coral-Button--warning"
+                        id="CP_REMOVE_COLOR"
+                        text="Remove Color"/>
+                </items>
+            </column>
+        </items>
+    </content>
+</jcr:root>
